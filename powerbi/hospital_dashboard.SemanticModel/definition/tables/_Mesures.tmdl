@@ -1,0 +1,216 @@
+table _Mesures
+	lineageTag: aa78b18c-164c-4ecb-b537-b5cff52d8610
+
+	measure 'Revenu net' = SUM(Fact_Finance[Net Patient Revenue])
+		formatString: $#,0;($#,0);$0
+		lineageTag: ed8154f4-6027-4fdc-a26f-25e62d77c70e
+
+	measure 'Charges d''exploitation' = SUM(Fact_Finance[Operating Expenses])
+		formatString: $#,0;($#,0);$0
+		lineageTag: 44789f7a-eacc-4395-acc3-6fbeee34ef69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Résultat net' = SUM(Fact_Finance[Net Income])
+		formatString: $#,0;($#,0);$0
+		lineageTag: 76076382-bafb-4326-9755-2571346c42b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Résultat d''exploitation' = SUM(Fact_Finance[Operating Profit])
+		lineageTag: 03efb10e-665f-4a72-9c9b-e76d50016e62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Marge nette' = DIVIDE([Résultat net], [Revenu net])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 383fbd52-bffd-47b8-81db-e3d9de15e269
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Marge d''exploitation' = ```
+			DIVIDE([Résultat d'exploitation], [Revenu net])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 72af6782-9f4e-425a-b704-a5f04a356f06
+
+	measure 'Nb hôpitaux déficitaires' = ```
+			CALCULATE(DISTINCTCOUNT(Fact_Finance[CCN#]), Fact_Finance[Net Income] < 0)
+			
+			```
+		formatString: 0
+		lineageTag: 1146e2fa-7ffa-4c60-8587-51b6a3cba86f
+
+	measure 'Sorties ajustées' = ```
+			SUM(Fact_Finance[Adjusted Patient Discharges])
+			
+			```
+		lineageTag: 358ec209-16b6-4af0-b6a7-8ef044d9e791
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenu par sortie' = ```
+			DIVIDE([Revenu net], [Sorties ajustées])
+			
+			```
+		formatString: $#,0;($#,0);$0
+		lineageTag: 480a0f8a-c95d-4b8b-aab7-7c031d314159
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Coût par sortie' = ```
+			DIVIDE(SUM(Fact_Finance[Hospital Operating Costs]), [Sorties ajustées])
+			
+			```
+		formatString: $#,0;($#,0);$0
+		lineageTag: c60bdaac-3c08-4035-9b31-32194275d05a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lits (moy. annuelle)' = ```
+			
+			AVERAGEX(VALUES(Dim_Year[Year]), CALCULATE(SUM(Fact_Finance[Bed Size])))
+			
+			```
+		lineageTag: a579e26a-c67f-4f03-858e-fd6de60bf1aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Créances irrécouvrables %' = ```
+			DIVIDE(SUM(Fact_Finance[Uninsured and Bad Debt Cost]), [Revenu net])
+			
+			```
+		lineageTag: 33a8da57-7575-4a4d-8e51-796157239de9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Part dépenses en capital %' = ```
+			DIVIDE(SUM(Fact_Finance[Capital Related Costs]), SUM(Fact_Finance[Hospital Expenses]))
+			
+			```
+		lineageTag: c1652974-274c-4571-9b3d-f985c1259af4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Part main-d''œuvre contractuelle %' =
+			
+			DIVIDE(SUM(Fact_Finance[Direct Patient Care Contracted Labor Cost]), SUM(Fact_Finance[Direct Patient Care Labor Cost]))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 24482f61-e3af-4630-b529-04ccf71f9167
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Financement COVID' = ```
+			SUM(Fact_Finance[COVID-19 PHE Funding])
+			
+			```
+		lineageTag: 72e4c8ee-b101-4ab2-8980-b0d771f1e523
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Croissance annuelle %' = DIVIDE([Revenu net] - [Revenu N-1], [Revenu N-1])
+		lineageTag: 72701318-02ef-47b8-952e-50a682e4f179
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenu 2011' = ```
+			CALCULATE([Revenu net], Dim_Year[Year] = 2011)
+			
+			```
+		lineageTag: a3841447-2c51-4602-b8fa-66b0ce85ee12
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenu 2024' = ```
+			CALCULATE([Revenu net], Dim_Year[Year] = 2024)
+			
+			```
+		lineageTag: 7285f3e6-c3f2-4ec2-8d98-f8c26de9aaef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Medicare mix pondéré' =
+			
+			DIVIDE(
+			    SUMX(Fact_Finance, Fact_Finance[Medicare Payer Mix] * Fact_Finance[Net Patient Revenue]),
+			    SUMX(Fact_Finance, IF(NOT ISBLANK(Fact_Finance[Medicare Payer Mix]), Fact_Finance[Net Patient Revenue])))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2ab62b88-4e81-4fea-9e5f-25100b237aaa
+
+	measure 'Revenu N-1' =
+			
+			CALCULATE([Revenu net], FILTER(ALL(Dim_Year[Year]), Dim_Year[Year] = MAX(Dim_Year[Year]) - 1))
+		lineageTag: 935856ab-fea6-41c5-904e-e52ef7b1765a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Medicaid mix pondéré' =
+			
+			DIVIDE(
+			    SUMX(Fact_Finance, Fact_Finance[Medicaid Payer Mix] * Fact_Finance[Net Patient Revenue]),
+			    SUMX(Fact_Finance, IF(NOT ISBLANK(Fact_Finance[Medicaid Payer Mix]), Fact_Finance[Net Patient Revenue]))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 19931826-b17c-44a2-a093-5c9b407f5320
+
+	measure 'Commercial mix pondéré' =
+			
+			DIVIDE(
+			    SUMX(Fact_Finance, Fact_Finance[Commercial Payer Mix] * Fact_Finance[Net Patient Revenue]),
+			    SUMX(Fact_Finance, IF(NOT ISBLANK(Fact_Finance[Commercial Payer Mix]), Fact_Finance[Net Patient Revenue]))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aa0656b7-d8a2-4bc5-aa2d-c2cf8c70e752
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nb lignes' = COUNTROWS(Fact_Finance)
+		formatString: 0
+		lineageTag: 33466433-b0d3-4c81-8fcf-88fddfd821a9
+
+	measure 'Taux horaire moyen' = DIVIDE(SUM(Fact_Finance[Direct Patient Care Labor Cost]), SUM(Fact_Finance[Direct Patient Care Labor Hours]))
+		formatString: $#,0;($#,0);$0
+		lineageTag: 645ba39e-9856-4972-a528-795694d5cbd4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Part médicaments %' = DIVIDE(SUM(Fact_Finance[Total Drug Costs]), SUM(Fact_Finance[Hospital Expenses]))
+		lineageTag: 9daf1e3d-7435-4b42-98e0-c72c8b8892df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Nb hôpitaux' = DISTINCTCOUNT(Fact_Finance[CCN#])
+		formatString: 0
+		lineageTag: ad827feb-23da-45a4-8dd4-9c2c9166e702
+
+	measure '% hôpitaux déficitaires' = DIVIDE([Nb hôpitaux déficitaires], [Nb hôpitaux])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e7f9582a-811b-4390-bec5-dc26b024fe90
+
+	measure 'nombre de Lits (année sélectionnée)' = SUM(Fact_Finance[Bed Size])
+		lineageTag: 14ec3370-a270-4216-b4d0-30f3d06e05f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Colonne 1'
+		dataType: string
+		isHidden
+		lineageTag: 5d286813-bdd6-488e-bc73-40ad58f72031
+		summarizeBy: none
+		sourceColumn: Colonne 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t])
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+

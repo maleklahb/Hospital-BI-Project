@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "e88dba606a4f657a22af",
+  "position": {
+    "x": 1032,
+    "y": 16,
+    "width": 220,
+    "height": 76,
+    "z": 2,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Finance"
+                    }
+                  },
+                  "Property": "Hospital Ownership Type"
+                }
+              },
+              "queryRef": "Fact_Finance.Hospital Ownership Type",
+              "nativeQueryRef": "Hospital Ownership Type",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "header": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Statut'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

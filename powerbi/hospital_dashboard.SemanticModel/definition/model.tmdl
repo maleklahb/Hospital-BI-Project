@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Downloadable","Dim_Hospital","Fact_Finance","_Mesures"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table Dim_Hospital
+ref table Fact_Finance
+ref table DateTableTemplate_c1a5a014-d809-47da-88c6-7fa420f452cd
+ref table LocalDateTable_87e0fbef-aaf5-4763-9379-008a378adbbe
+ref table LocalDateTable_21200697-d5c5-4058-aa36-63afa7a2dc07
+ref table Dim_Year
+ref table _Mesures
+
+ref cultureInfo en-US
+

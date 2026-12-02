@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a06b84adbbd9c149043b",
+  "position": {
+    "x": 646,
+    "y": 414,
+    "width": 614,
+    "height": 286,
+    "z": 5,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Finance"
+                    }
+                  },
+                  "Property": "Hospital Ownership Type"
+                }
+              },
+              "queryRef": "Fact_Finance.Hospital Ownership Type",
+              "nativeQueryRef": "Hospital Ownership Type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Marge nette"
+                }
+              },
+              "queryRef": "_Mesures.Marge nette",
+              "nativeQueryRef": "Marge nette"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Marge nette"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Marge nette par statut'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

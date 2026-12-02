@@ -1,0 +1,68 @@
+table Dim_Hospital
+	lineageTag: 79317146-8c06-41ea-91ab-77fe41b0c115
+
+	column CCN#
+		dataType: string
+		isHidden
+		lineageTag: c7242ccf-34df-4cc6-b5d5-bf6a1a19a109
+		summarizeBy: none
+		sourceColumn: CCN#
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Name'
+		dataType: string
+		lineageTag: 6fd3593e-1e03-4626-90d9-731ea0d8fc23
+		summarizeBy: none
+		sourceColumn: Hospital Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 4c18a799-f744-4e78-95b7-3478997fe101
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1cbdeb84-f911-43b2-8bd0-e4dd084ed70a
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: cecd3329-8cd7-447d-887c-8a982fa3e472
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Code'
+		dataType: string
+		lineageTag: 8c8c2bb6-8328-4e82-bc43-3942834133a0
+		summarizeBy: none
+		sourceColumn: Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Hospital = m
+		mode: import
+		source =
+				let
+				    Cols   = Table.SelectColumns(Downloadable, {"CCN#","Hospital Name","Address","City","State","Zip Code","Year"}),
+				    Tri    = Table.Buffer(Table.Sort(Cols, {{"Year", Order.Descending}})),
+				    Unique = Table.Distinct(Tri, {"CCN#"}),
+				    Final  = Table.RemoveColumns(Unique, {"Year"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "2de8bdf9d85d477ea2a0",
+  "position": {
+    "x": 644,
+    "y": 360,
+    "width": 612,
+    "height": 336,
+    "z": 2,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Finance"
+                    }
+                  },
+                  "Property": "Hospital Ownership Type"
+                }
+              },
+              "queryRef": "Fact_Finance.Hospital Ownership Type",
+              "nativeQueryRef": "Hospital Ownership Type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Sorties ajustées"
+                }
+              },
+              "queryRef": "_Mesures.Sorties ajustées",
+              "nativeQueryRef": "Sorties ajustées"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Sorties ajustées"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sorties ajustées par statut'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

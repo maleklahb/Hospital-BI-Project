@@ -1,0 +1,7 @@
+hospital:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('HOSPITAL_DB') }}"
+      schema: analytics

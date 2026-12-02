@@ -1,0 +1,18 @@
+relationship a8de8efc-79a9-48a1-b6ff-25d3604f40e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Finance.'Fiscal Year Beginning'
+	toColumn: LocalDateTable_87e0fbef-aaf5-4763-9379-008a378adbbe.Date
+
+relationship a80dcb08-96a2-4122-83aa-6cf5899dbe6f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Finance.'Fiscal Year Ending'
+	toColumn: LocalDateTable_21200697-d5c5-4058-aa36-63afa7a2dc07.Date
+
+relationship AutoDetected_4f7eb0fe-c20d-4945-8c3f-bae93bf2d854
+	fromColumn: Fact_Finance.CCN#
+	toColumn: Dim_Hospital.CCN#
+
+relationship f0aeb4e0-072e-4dcf-a86d-2f47da0018cd
+	fromColumn: Fact_Finance.Year
+	toColumn: Dim_Year.Year
+

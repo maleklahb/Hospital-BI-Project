@@ -1,0 +1,32 @@
+table Dim_Year
+	lineageTag: c3b358e6-45d6-4c08-9eab-a798165b19df
+
+	column Year
+		formatString: 0
+		lineageTag: fa19903c-50f9-49bf-932e-e84f6f997a24
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Période
+		lineageTag: 2c398faa-7610-469f-9239-50098ad7b5b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Période]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Year = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    GENERATESERIES(2011, 2024, 1),
+				    "Year", [Value],
+				    "Période", SWITCH(TRUE(), [Value] < 2020, "Pré-COVID", [Value] <= 2021, "COVID", "Post-COVID")
+				)
+
+	annotation PBI_Id = 8b1eaebbe168450fb3c3b664087e736a
+

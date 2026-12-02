@@ -1,0 +1,1167 @@
+table Fact_Finance
+	lineageTag: ceccb73d-ca35-461d-8039-3fec16e4a2da
+
+	column CCN#
+		dataType: string
+		lineageTag: 3c1ee3db-1a45-43d0-a128-1a6f9d39d364
+		summarizeBy: none
+		sourceColumn: CCN#
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Facility Type'
+		dataType: string
+		lineageTag: c7bcb6db-abda-45ae-818a-a366d09192fd
+		summarizeBy: none
+		sourceColumn: Facility Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b05f0af-0efb-4de9-9242-d0a2da3860cd
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year Beginning'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6bbe589c-85c1-4d84-a636-9e2debc88a7a
+		summarizeBy: none
+		sourceColumn: Fiscal Year Beginning
+
+		variation Variation
+			isDefault
+			relationship: a8de8efc-79a9-48a1-b6ff-25d3604f40e8
+			defaultHierarchy: LocalDateTable_87e0fbef-aaf5-4763-9379-008a378adbbe.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Fiscal Year Ending'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0671389d-8b3f-4ea3-a7fc-8049c84dd47b
+		summarizeBy: none
+		sourceColumn: Fiscal Year Ending
+
+		variation Variation
+			isDefault
+			relationship: a80dcb08-96a2-4122-83aa-6cf5899dbe6f
+			defaultHierarchy: LocalDateTable_21200697-d5c5-4058-aa36-63afa7a2dc07.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Health System ID'
+		dataType: string
+		lineageTag: 2a7ca096-6a5d-4daf-bda8-8d900d8120e6
+		summarizeBy: none
+		sourceColumn: Health System ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Health System'
+		dataType: string
+		lineageTag: 3fa198ae-8624-4045-8472-4f053c4e4f71
+		summarizeBy: none
+		sourceColumn: Health System
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hospital Ownership Type'
+		dataType: string
+		lineageTag: 48e0ff26-db26-4b7f-9155-ea9ac2383cf0
+		summarizeBy: none
+		sourceColumn: Hospital Ownership Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Independent
+		dataType: int64
+		formatString: 0
+		lineageTag: 1616db16-0459-48b0-95c3-e5fc960ed390
+		summarizeBy: sum
+		sourceColumn: Independent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bed Size'
+		dataType: double
+		lineageTag: 464b6dc9-7f60-4c92-b4f4-0eac659b5ee7
+		summarizeBy: sum
+		sourceColumn: Bed Size
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Inpatient Occupancy'
+		dataType: double
+		lineageTag: c76be45d-3788-4eb6-aceb-92d83777ea80
+		summarizeBy: sum
+		sourceColumn: Inpatient Occupancy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Patient Revenue'
+		dataType: double
+		lineageTag: 7428b6ea-bee2-4be4-8f83-c4c27b161215
+		summarizeBy: sum
+		sourceColumn: Net Patient Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operating Expenses'
+		dataType: double
+		lineageTag: 21b0bc3f-775a-48b1-a7db-2d087d58f5f8
+		summarizeBy: sum
+		sourceColumn: Operating Expenses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Other Income and Expense'
+		dataType: double
+		lineageTag: b8ffdc90-b0dc-4bef-8ce4-44dc295e0464
+		summarizeBy: sum
+		sourceColumn: Other Income and Expense
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Income'
+		dataType: double
+		lineageTag: e936bcef-007a-4a6f-9228-9030e2730cd1
+		summarizeBy: sum
+		sourceColumn: Net Income
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Profit Margin'
+		dataType: double
+		lineageTag: 4f281cc3-65f9-4651-aeef-efb626aa6c11
+		summarizeBy: sum
+		sourceColumn: Net Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Fund Balance'
+		dataType: double
+		lineageTag: 92d32735-c659-450f-b74f-75c63aa6c350
+		summarizeBy: sum
+		sourceColumn: Fund Balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Charges'
+		dataType: double
+		lineageTag: 9a4c826a-4e00-4cec-9a77-5045135c82eb
+		summarizeBy: sum
+		sourceColumn: Hospital Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Operating Costs'
+		dataType: double
+		lineageTag: e7ceea37-30e6-43c0-a4ff-c939288b0717
+		summarizeBy: sum
+		sourceColumn: Hospital Operating Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cost-to-Charge Ratio'
+		dataType: double
+		lineageTag: 02540964-3d6e-4b9c-9783-e7c278e6e8dd
+		summarizeBy: sum
+		sourceColumn: Cost-to-Charge Ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Charges as % of Costs'
+		dataType: double
+		lineageTag: e1064da1-135d-4e23-a731-454734088c99
+		summarizeBy: sum
+		sourceColumn: Charges as % of Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Charity Care Cost'
+		dataType: double
+		lineageTag: 6bcb62a5-54b6-422c-9184-18e2a4ccb0c5
+		summarizeBy: sum
+		sourceColumn: Net Charity Care Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Charity Care Cost as % of Net Patient Revenue'
+		dataType: double
+		lineageTag: 3bd78dc5-c7d5-4f31-b431-dccbc3266e82
+		summarizeBy: sum
+		sourceColumn: Net Charity Care Cost as % of Net Patient Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Charity Care Cost as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: 07b6c8e8-ebea-496e-b03a-17b11e7b208a
+		summarizeBy: sum
+		sourceColumn: Net Charity Care Cost as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Uninsured and Bad Debt Cost'
+		dataType: double
+		lineageTag: 4532a7c4-f287-45a0-b96d-d63a7d41f56f
+		summarizeBy: sum
+		sourceColumn: Uninsured and Bad Debt Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Uninsured and Bad Debt Cost as % of Net Patient Revenue'
+		dataType: double
+		lineageTag: 0e286603-f6eb-45ed-8ad8-15d848312866
+		summarizeBy: sum
+		sourceColumn: Uninsured and Bad Debt Cost as % of Net Patient Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Uninsured and Bad Debt Cost as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: b0fe6615-1171-40f9-99a8-ba35e84142ed
+		summarizeBy: sum
+		sourceColumn: Uninsured and Bad Debt Cost as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Charity Care Payer Mix'
+		dataType: double
+		lineageTag: 45ea726a-8c7c-4632-91ce-ff436461f8fb
+		summarizeBy: sum
+		sourceColumn: Charity Care Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Uninsured and Bad Debt Payer Mix'
+		dataType: double
+		lineageTag: 75fe55f2-4ff1-4d92-8119-3c32aba244e8
+		summarizeBy: sum
+		sourceColumn: Uninsured and Bad Debt Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Charity Care and Uninsured and Bad Debt Payer Mix'
+		dataType: double
+		lineageTag: 67f30bcb-326d-4a5d-be2a-6923b4375238
+		summarizeBy: sum
+		sourceColumn: Charity Care and Uninsured and Bad Debt Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicaid Payer Mix'
+		dataType: double
+		lineageTag: c6c29ac9-acec-4f9d-a2e9-8269fa6568bd
+		summarizeBy: sum
+		sourceColumn: Medicaid Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SCHIP and Low Income Gov''t Program Payer Mix'
+		dataType: double
+		lineageTag: d1d9d3cf-913f-4b3a-925e-1ed48f53f22d
+		summarizeBy: sum
+		sourceColumn: SCHIP and Low Income Gov't Program Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicaid, SCHIP and Low Income Gov''t Program Payer Mix'
+		dataType: double
+		lineageTag: 45498ffe-7a34-489b-9035-ed919d609020
+		summarizeBy: sum
+		sourceColumn: Medicaid, SCHIP and Low Income Gov't Program Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicare Payer Mix'
+		dataType: double
+		lineageTag: 72ed45ba-bdeb-4b11-a00a-a3d11f9fef58
+		summarizeBy: sum
+		sourceColumn: Medicare Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicare Adv Payer Mix'
+		dataType: double
+		lineageTag: 057bb214-4d36-4f72-b845-6cbfce2586b6
+		summarizeBy: sum
+		sourceColumn: Medicare Adv Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Commercial Payer Mix'
+		dataType: double
+		lineageTag: 48a30ac9-d057-498c-8593-5bcf3984c43a
+		summarizeBy: sum
+		sourceColumn: Commercial Payer Mix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicaid Operating Profit Margin'
+		dataType: double
+		lineageTag: ef1b9d7b-c7d3-47ce-b0aa-180ba2111b98
+		summarizeBy: sum
+		sourceColumn: Medicaid Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SCHIP and Low Income Gov''t Program Operating Profit Margin'
+		dataType: double
+		lineageTag: 14722d8b-9c56-4bad-87a3-54ada26c1086
+		summarizeBy: sum
+		sourceColumn: SCHIP and Low Income Gov't Program Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicare Operating Profit Margin'
+		dataType: double
+		lineageTag: c4802ac0-120b-4708-b31a-7c27753c032f
+		summarizeBy: sum
+		sourceColumn: Medicare Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicare Adv Operating Profit Margin'
+		dataType: double
+		lineageTag: ca92c7f4-85f3-420e-8f6a-597f657f1339
+		summarizeBy: sum
+		sourceColumn: Medicare Adv Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Commercial Operating Profit Margin'
+		dataType: double
+		lineageTag: 756791b7-3841-48c6-ba60-d755a4821993
+		summarizeBy: sum
+		sourceColumn: Commercial Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Commercial Breakeven'
+		dataType: double
+		lineageTag: 7f648673-8735-476e-9f41-d6f1d7f78dad
+		summarizeBy: sum
+		sourceColumn: Commercial Breakeven
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicaid, SCHIP and Low Income Gov''t Program Operating Profit Margin'
+		dataType: double
+		lineageTag: 1f855dfe-b823-461c-aaa6-9a71e273fc4b
+		summarizeBy: sum
+		sourceColumn: Medicaid, SCHIP and Low Income Gov't Program Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Adjusted Patient Discharges'
+		dataType: double
+		lineageTag: f70f099a-cbb3-426e-9437-82510d76ba2c
+		summarizeBy: sum
+		sourceColumn: Adjusted Patient Discharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net Patient Revenue per Adjusted Discharge'
+		dataType: double
+		lineageTag: 5fb6926a-fee6-4948-ac78-4a583a640cbe
+		summarizeBy: sum
+		sourceColumn: Net Patient Revenue per Adjusted Discharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Operating Costs per Adjusted Discharge'
+		dataType: double
+		lineageTag: e7d361a3-5530-4e6a-800e-b97f8ada57c9
+		summarizeBy: sum
+		sourceColumn: Hospital Operating Costs per Adjusted Discharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operating Profit (Loss) per Adjusted Discharge'
+		dataType: double
+		lineageTag: 796ebfa6-b146-4b62-ad72-92ae73a03dd6
+		summarizeBy: sum
+		sourceColumn: Operating Profit (Loss) per Adjusted Discharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Net Income per Adjusted Discharge'
+		dataType: double
+		lineageTag: 3f5518ae-6a43-40fc-8143-3ede9d258892
+		summarizeBy: sum
+		sourceColumn: Hospital Net Income per Adjusted Discharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payer Mix Adjusted Profit (Loss) Medicaid'
+		dataType: double
+		lineageTag: d3c7b554-bc62-4094-83f3-63cd35f6bb52
+		summarizeBy: sum
+		sourceColumn: Payer Mix Adjusted Profit (Loss) Medicaid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payer Mix Adjusted Profit (Loss) SCHIP and Low Income Gov''t Program'
+		dataType: double
+		lineageTag: 964e3ced-28bd-42e4-a9ee-9aa2809edfbe
+		summarizeBy: sum
+		sourceColumn: Payer Mix Adjusted Profit (Loss) SCHIP and Low Income Gov't Program
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payer Mix Adjusted Profit (Loss) Medicaid, SCHIP and Low Income Gov''t Program'
+		dataType: double
+		lineageTag: c0c4436e-19eb-44a1-8cb6-550ffd316160
+		summarizeBy: sum
+		sourceColumn: Payer Mix Adjusted Profit (Loss) Medicaid, SCHIP and Low Income Gov't Program
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payer Mix Adjusted Profit (Loss) Medicare'
+		dataType: double
+		lineageTag: 998236ce-2cc5-4e0f-831f-06285e2ec177
+		summarizeBy: sum
+		sourceColumn: Payer Mix Adjusted Profit (Loss) Medicare
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payer Mix Adjusted Profit (Loss) Medicare Advantage'
+		dataType: double
+		lineageTag: c439cfab-b6f3-4a62-8b42-ec9e8ab56b71
+		summarizeBy: sum
+		sourceColumn: Payer Mix Adjusted Profit (Loss) Medicare Advantage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payer Mix Adjusted Profit (Loss) Commercial'
+		dataType: double
+		lineageTag: 7b006650-2704-4326-a885-ac418d20799b
+		summarizeBy: sum
+		sourceColumn: Payer Mix Adjusted Profit (Loss) Commercial
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicaid Hospital Operating Profit (Loss)'
+		dataType: double
+		lineageTag: 7f5fc894-9c33-4cc4-b382-8ea02a2e47a0
+		summarizeBy: sum
+		sourceColumn: Medicaid Hospital Operating Profit (Loss)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'SCHIP and Low Income Gov''t Program Hospital Operating Profit (Loss)'
+		dataType: double
+		lineageTag: 363d1300-c899-46ec-8c40-abb1f6ed8b62
+		summarizeBy: sum
+		sourceColumn: SCHIP and Low Income Gov't Program Hospital Operating Profit (Loss)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicare Hospital Operating Profit (Loss)'
+		dataType: double
+		lineageTag: 2f686b02-a11a-43a2-bf58-e3197e951eea
+		summarizeBy: sum
+		sourceColumn: Medicare Hospital Operating Profit (Loss)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicare Advantage Hospital Operating Profit (Loss)'
+		dataType: double
+		lineageTag: bf85cf9f-5fd7-418f-8c18-15943a7992e8
+		summarizeBy: sum
+		sourceColumn: Medicare Advantage Hospital Operating Profit (Loss)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Commercial Hospital Operating Profit (Loss)'
+		dataType: double
+		lineageTag: 6d8f9804-7f82-4129-80c8-e927a34163ee
+		summarizeBy: sum
+		sourceColumn: Commercial Hospital Operating Profit (Loss)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operating Profit'
+		dataType: double
+		lineageTag: 0a31461e-fe6d-4b58-979d-a4f767e524bb
+		summarizeBy: sum
+		sourceColumn: Operating Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operating Profit Margin'
+		dataType: double
+		lineageTag: 17d53291-5208-424b-93d8-bb6194b7a09d
+		summarizeBy: sum
+		sourceColumn: Operating Profit Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'COVID-19 PHE Funding'
+		dataType: double
+		lineageTag: 0b5bd00c-7560-4d14-a453-b5327fe5f466
+		summarizeBy: sum
+		sourceColumn: COVID-19 PHE Funding
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care FTE per 1,000 Adjusted Discharges'
+		dataType: double
+		lineageTag: cfce427a-d2cc-4d7d-8eb7-978af0984010
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care FTE per 1,000 Adjusted Discharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Hospital Labor Cost'
+		dataType: double
+		lineageTag: bb6b64d5-abe1-4d55-909e-318b21b3a5e6
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Hospital Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Hospital Labor Hours'
+		dataType: double
+		lineageTag: 9f0329ea-336d-45fd-8430-45bab79a505b
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Hospital Labor Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Hospital Labor Hourly Rate'
+		dataType: double
+		lineageTag: ad01e483-740c-4aaf-8176-026795bee74a
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Hospital Labor Hourly Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Hospital Labor FTE'
+		dataType: double
+		lineageTag: 79837e9d-f7c1-4d83-bead-df376460c657
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Hospital Labor FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Contracted Labor Cost'
+		dataType: double
+		lineageTag: 17552a13-7989-415f-8f3e-5e37019c9fd6
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Contracted Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Contracted Labor Hours'
+		dataType: double
+		lineageTag: 4630fdf7-cb0d-44b6-a0b3-20e70a1efd47
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Contracted Labor Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Contracted Labor Hourly Rate'
+		dataType: double
+		lineageTag: 793378bc-880a-40ca-9f50-85fbc2858bd8
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Contracted Labor Hourly Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Contracted Labor FTE'
+		dataType: double
+		lineageTag: 88823997-9f77-442e-9624-92cceae51165
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Contracted Labor FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Cost'
+		dataType: double
+		lineageTag: 35d67c90-e34b-4f64-b63a-14400aaee73f
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Hours'
+		dataType: double
+		lineageTag: 02b3cad7-46d4-4f41-8784-86c8395cf209
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Hourly Rate'
+		dataType: double
+		lineageTag: bf73d2e7-d65b-4d0b-80a0-42581be6fcd2
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Hourly Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Costs per Adjusted Discharge'
+		dataType: double
+		lineageTag: 789811b8-6fbe-4ad3-9158-2c82e4d77fd2
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Costs per Adjusted Discharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Operating Labor Cost'
+		dataType: double
+		lineageTag: cdbc440c-8b3f-40ed-b504-484dcd9ce300
+		summarizeBy: sum
+		sourceColumn: Hospital Operating Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Cost as % of Hospital Operating Labor Cost'
+		dataType: double
+		lineageTag: b89daea4-57af-40bf-8ceb-47cc332c7902
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Cost as % of Hospital Operating Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Contracted Labor Cost as % of Direct Patient Care Labor Cost'
+		dataType: double
+		lineageTag: 3dbe7570-e3c3-49af-91c9-a5f64c056770
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Contracted Labor Cost as % of Direct Patient Care Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Contracted Labor FTE as % of Direct Patient Care FTE'
+		dataType: double
+		lineageTag: 0f491758-c1c2-4cac-a424-03319e545a73
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Contracted Labor FTE as % of Direct Patient Care FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Cost per FTE'
+		dataType: double
+		lineageTag: b586c366-03c0-46b9-9362-c0ff5c5cc695
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Cost per FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Management and Administrative Labor Cost per FTE'
+		dataType: double
+		lineageTag: bdbe6ab8-1469-487e-8621-3f82fa1f177b
+		summarizeBy: sum
+		sourceColumn: Management and Administrative Labor Cost per FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overhead Labor Cost per FTE'
+		dataType: double
+		lineageTag: 4b9ef26b-08b8-485d-b36c-451a5cf7a7dc
+		summarizeBy: sum
+		sourceColumn: Overhead Labor Cost per FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Home Office and Affiliates Labor Cost per FTE'
+		dataType: double
+		lineageTag: e1e41fe2-8939-48d4-af5c-6fae15078ec8
+		summarizeBy: sum
+		sourceColumn: Home Office and Affiliates Labor Cost per FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Operating Labor Cost per FTE'
+		dataType: double
+		lineageTag: 1e47f740-2f03-4933-a1a8-d6fc584149d7
+		summarizeBy: sum
+		sourceColumn: Hospital Operating Labor Cost per FTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Labor Cost Other than Direct Patient Care Labor'
+		dataType: double
+		lineageTag: 66076e04-0bd9-4c42-9e01-767cde9a80a4
+		summarizeBy: sum
+		sourceColumn: Labor Cost Other than Direct Patient Care Labor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Capital Related Costs'
+		dataType: double
+		lineageTag: c7100b71-23b0-40f5-85cc-a96c344549a5
+		summarizeBy: sum
+		sourceColumn: Capital Related Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Other Hospital Operating Costs'
+		dataType: double
+		lineageTag: 1c27b5e5-dbb0-4145-ae60-00bdd43b4b38
+		summarizeBy: sum
+		sourceColumn: Other Hospital Operating Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Additional Operating Expenses not related to Hospital Patient Care'
+		dataType: double
+		lineageTag: 24633156-55e6-4107-9a17-66843249f153
+		summarizeBy: sum
+		sourceColumn: Additional Operating Expenses not related to Hospital Patient Care
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Hospital Expenses'
+		dataType: double
+		lineageTag: cf37004c-8c49-4c06-ada3-4b8469d104ba
+		summarizeBy: sum
+		sourceColumn: Hospital Expenses
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Direct Patient Care Labor Cost as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: 159c665e-a3de-41a7-81fb-61a1d1df06f7
+		summarizeBy: sum
+		sourceColumn: Direct Patient Care Labor Cost as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Labor Cost Other than Direct Patient Care Labor as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: f7e8eb7d-833e-4d14-8bbe-638c0fd9c889
+		summarizeBy: sum
+		sourceColumn: Labor Cost Other than Direct Patient Care Labor as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Capital Related Costs as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: d8c33eb4-a14c-4e93-ba7c-90cd322dd37e
+		summarizeBy: sum
+		sourceColumn: Capital Related Costs as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Other Hospital Operating Costs as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: d3a3b836-a709-4e9c-929c-21022144bd9c
+		summarizeBy: sum
+		sourceColumn: Other Hospital Operating Costs as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Additional Operating Expenses not related to Hospital Patient Care as % of Hospital Expenses (Inclusive of All Services)'
+		dataType: double
+		lineageTag: 5fedbb3a-5a4f-4cff-ab98-89011fbde54b
+		summarizeBy: sum
+		sourceColumn: Additional Operating Expenses not related to Hospital Patient Care as % of Hospital Expenses (Inclusive of All Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Management and Administrative Labor Cost'
+		dataType: double
+		lineageTag: 7f646795-79a7-4438-981c-753b676d4b4f
+		summarizeBy: sum
+		sourceColumn: Management and Administrative Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Overhead Labor Cost'
+		dataType: double
+		lineageTag: 33532319-f97c-426a-8184-3aff7cbc6939
+		summarizeBy: sum
+		sourceColumn: Overhead Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Home Office and Affiliates Labor Cost'
+		dataType: double
+		lineageTag: 345bb56e-358e-4ecb-846c-98276964b32c
+		summarizeBy: sum
+		sourceColumn: Home Office and Affiliates Labor Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Drug Costs'
+		dataType: double
+		lineageTag: 685e8cc5-6c8e-4bad-9873-f6bd6254e2d2
+		summarizeBy: sum
+		sourceColumn: Total Drug Costs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Drug Charges'
+		dataType: double
+		lineageTag: 0f6c14b0-a468-4020-879f-1aece99995f7
+		summarizeBy: sum
+		sourceColumn: Total Drug Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Inpatient Drug Charges'
+		dataType: double
+		lineageTag: 5c2de26c-4378-4471-8209-a5412fd327b9
+		summarizeBy: sum
+		sourceColumn: Inpatient Drug Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Outpatient Drug Charges'
+		dataType: double
+		lineageTag: e840493d-1f29-4d5b-bb02-a5bf56296c45
+		summarizeBy: sum
+		sourceColumn: Outpatient Drug Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Inpatient Drug Charges as % of Total Drug Charges'
+		dataType: double
+		lineageTag: 68b3ef37-9652-4681-a85b-e81c45b56f35
+		summarizeBy: sum
+		sourceColumn: Inpatient Drug Charges as % of Total Drug Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Outpatient Drug Charges as % of Total Drug Charges'
+		dataType: double
+		lineageTag: ea136664-28b6-4b71-bda4-b219c1c47413
+		summarizeBy: sum
+		sourceColumn: Outpatient Drug Charges as % of Total Drug Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Government Appropriations'
+		dataType: double
+		lineageTag: 4d655473-698a-465f-810a-fe5e346e3701
+		summarizeBy: sum
+		sourceColumn: Government Appropriations
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Geo Class'
+		dataType: int64
+		formatString: 0
+		lineageTag: a27804de-6c42-4b68-a207-c15bd317bce6
+		summarizeBy: sum
+		sourceColumn: Geo Class
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rural Referral Center Classification'
+		dataType: string
+		lineageTag: e9afe683-b343-4a61-b6bc-a589ba505c51
+		summarizeBy: none
+		sourceColumn: Rural Referral Center Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Management, Administrative, Home Office and Affiliates FTE per 1,000 Adjusted Patient Discharges'
+		dataType: double
+		lineageTag: 86093f38-55ae-42c6-9d18-dbfb360349f6
+		summarizeBy: sum
+		sourceColumn: Management, Administrative, Home Office and Affiliates FTE per 1,000 Adjusted Patient Discharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Drug Costs as % of Hospital Expenses (Inclusive of all Services)'
+		dataType: double
+		lineageTag: a496353a-ff38-4459-ae82-1bcacba67b46
+		summarizeBy: sum
+		sourceColumn: Drug Costs as % of Hospital Expenses (Inclusive of all Services)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Medicaid Revenue as % of Net Patient Revenue'
+		dataType: double
+		lineageTag: 7339b2f3-690d-4a34-8c47-a589c115f5b9
+		summarizeBy: sum
+		sourceColumn: Medicaid Revenue as % of Net Patient Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Payment Type'
+		dataType: string
+		lineageTag: cd14d50a-96bc-4319-a803-aa41c8dfe7f0
+		summarizeBy: none
+		sourceColumn: Payment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RUCA Primary Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 76bfda77-7411-4710-89c2-cdb5c1f3006a
+		summarizeBy: count
+		sourceColumn: RUCA Primary Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple MCRs'
+		dataType: int64
+		formatString: 0
+		lineageTag: bc285a6f-a501-4974-92f3-8deecd2bfb17
+		summarizeBy: sum
+		sourceColumn: Multiple MCRs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zone
+		dataType: string
+		lineageTag: 012025e5-4a25-4981-915b-1a91ae703395
+		summarizeBy: none
+		sourceColumn: Zone
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mode de paiement'
+		dataType: string
+		lineageTag: 50631f72-6128-4a65-8fa8-a37cce39667f
+		summarizeBy: none
+		sourceColumn: Mode de paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type de structure'
+		dataType: string
+		lineageTag: 48de33fe-953a-48d1-b4db-06871298fdce
+		summarizeBy: none
+		sourceColumn: Type de structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rapports multiples'
+		dataType: string
+		lineageTag: 331d5063-9637-4587-a8f3-6c3f1cd8c33c
+		summarizeBy: none
+		sourceColumn: Rapports multiples
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Donnees completes'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f236d488-6100-4e9a-af37-357c8c8d6562
+		summarizeBy: none
+		sourceColumn: Donnees completes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Finance = m
+		mode: import
+		source =
+				let
+				    Final = Table.RemoveColumns(Downloadable, {"Hospital Name","Address","City","Zip Code","State"})
+				in
+				    Final
+
+	annotation PBI_ResultType = Table
+

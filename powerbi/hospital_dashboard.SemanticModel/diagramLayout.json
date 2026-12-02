@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 382,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Hospital",
+          "nodeLineageTag": "79317146-8c06-41ea-91ab-77fe41b0c115",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Fact_Finance",
+          "nodeLineageTag": "ceccb73d-ca35-461d-8039-3fec16e4a2da",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 662,
+            "y": 155
+          },
+          "nodeIndex": "Dim_Year",
+          "nodeLineageTag": "c3b358e6-45d6-4c08-9eab-a798165b19df",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 971.35094339622651,
+            "y": 151.94905660377358
+          },
+          "nodeIndex": "_Mesures",
+          "nodeLineageTag": "aa78b18c-164c-4ecb-b537-b5cff52d8610",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 69.010416666666657,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

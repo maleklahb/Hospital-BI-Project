@@ -1,0 +1,9 @@
+**/__pycache__/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+data-platform/dbt/target/
+data-platform/dbt/logs/
+data-platform/dbt/.user.yml
+*.duckdb*
+.venv/

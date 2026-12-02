@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "f487d2320ed44e70a5fd",
+  "position": {
+    "x": 20,
+    "y": 414,
+    "width": 610,
+    "height": 286,
+    "z": 4,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Finance"
+                    }
+                  },
+                  "Property": "Hospital Ownership Type"
+                }
+              },
+              "queryRef": "Fact_Finance.Hospital Ownership Type",
+              "nativeQueryRef": "Hospital Ownership Type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Medicare mix pondéré"
+                }
+              },
+              "queryRef": "_Mesures.Medicare mix pondéré",
+              "nativeQueryRef": "Medicare mix pondéré"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Medicaid mix pondéré"
+                }
+              },
+              "queryRef": "_Mesures.Medicaid mix pondéré",
+              "nativeQueryRef": "Medicaid mix pondéré"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Mesures"
+                  }
+                },
+                "Property": "Medicare mix pondéré"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Medicare et Medicaid par statut'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

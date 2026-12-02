@@ -1,0 +1,64 @@
+expression Downloadable =
+		let
+		   Source = Excel.Workbook(File.Contents("C:\Users\Lenovo\Desktop\projet bi\NASHP 2011-2024 HCT Data 2025 Dec.xlsx"), null, true),
+		    Brut = Source{[Item = "Downloadable", Kind = "Sheet"]}[Data],
+		    Entetes = Table.PromoteHeaders(Brut, [PromoteAllScalars = true]),
+		
+		    // 1. Nettoyer les noms (espace devant " Facility Type") puis raccourcir les plus longs
+		    Trim = Table.TransformColumnNames(Entetes, Text.Trim),
+		    Renomme = Table.RenameColumns(Trim, {
+		        {"Geographic Classification (Urban=1, Rural=2)", "Geo Class"},
+		        {"Hospital Payment Type (P=PPS, T=TEFRA, O=Other, N= Not applicable)", "Payment Type"},
+		        {"Net Income (Loss)", "Net Income"},
+		        {"Operating Profit (Loss)", "Operating Profit"},
+		        {"Hospital Expenses (Inclusive of All Services)", "Hospital Expenses"}
+		    }, MissingField.Ignore),
+		
+		    // 2. Colonnes par type
+		    ColTexte  = {"CCN#","Facility Type","Hospital Name","Hospital Abbreviated Name","Address","Zip Code","City","State",
+		                 "Health System ID","Health System","Hospital Ownership Type","Rural Referral Center Classification","Payment Type"},
+		    ColDate   = {"Fiscal Year Beginning","Fiscal Year Ending"},
+		    ColEntier = {"Year","Independent","Geo Class","RUCA Primary Code","Multiple MCRs"},
+		    ColNombre = List.Difference(Table.ColumnNames(Renomme), ColTexte & ColDate & ColEntier),
+		
+		    // 3. "." et "NA" -> null
+		    SansPoint = Table.ReplaceValue(Renomme, ".", null, Replacer.ReplaceValue,
+		                    ColEntier & ColNombre & {"Rural Referral Center Classification","Payment Type"}),
+		    SansNA    = Table.ReplaceValue(SansPoint, "NA", null, Replacer.ReplaceValue, ColNombre),
+		
+		    // 4. Typage (culture en-US pour éviter les problèmes de virgule/point avec un Windows en français)
+		    Types = Table.TransformColumnTypes(SansNA,
+		                List.Transform(ColNombre, each {_, type number}) &
+		                List.Transform(ColEntier, each {_, Int64.Type}) &
+		                List.Transform(ColDate,   each {_, type date}), "en-US"),
+		
+		    // 5. Restaurer les zéros initiaux
+		    Codes = Table.TransformColumns(Types, {
+		                {"CCN#",     each Text.PadStart(Text.From(_), 6, "0"), type text},
+		                {"Zip Code", each Text.PadStart(Text.From(_), 5, "0"), type text}}),
+		
+		    // 6. Libellés lisibles
+		    Zone = Table.AddColumn(Codes, "Zone",
+		              each if [Geo Class] = 1 then "Urbain" else if [Geo Class] = 2 then "Rural" else "Inconnu", type text),
+		    Paiement = Table.AddColumn(Zone, "Mode de paiement",
+		              each if [Payment Type] = "P" then "PPS" else if [Payment Type] = "T" then "TEFRA"
+		                   else if [Payment Type] = "O" then "Autre" else if [Payment Type] = "N" then "Non applicable"
+		                   else "Inconnu", type text),
+		    Independant = Table.AddColumn(Paiement, "Type de structure",
+		              each if [Independent] = 1 then "Indépendant" else "Système de santé", type text),
+		    MCR = Table.AddColumn(Independant, "Rapports multiples",
+		              each if [Multiple MCRs] = 1 then "Oui" else "Non", type text),
+		
+		    // 7. Indicateur de fiabilité (évite de faire des moyennes sur des lignes sans revenus/charges)
+		    Fiable = Table.AddColumn(MCR, "Donnees completes",
+		              each [Net Patient Revenue] <> null and [Operating Expenses] <> null and [Net Patient Revenue] > 0, type logical),
+		
+		    // 8. Supprimer les colonnes inutilisables (>75 % vides ou redondantes)
+		    Final = Table.RemoveColumns(Fiable,
+		              {"RAND 3.0 Price","RAND 4.0 Price","RAND 5.1 Price","Hospital Abbreviated Name"}, MissingField.Ignore)
+		in
+		    Final
+	lineageTag: 323cb71f-17a6-4d47-8746-a3db5ca52e12
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: hospital_finance
+        columns:
+          - name: ccn
+            data_tests: [not_null]
+          - name: reporting_year
+            data_tests: [not_null]
+models:
+  - name: hospital_annual_finance
+    description: "Résultats financiers agrégés par exercice."
+    columns:
+      - name: reporting_year
+        data_tests: [unique, not_null]
